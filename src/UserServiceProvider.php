@@ -59,9 +59,11 @@ class UserServiceProvider extends PackageServiceProvider
         });
 
         // 注册用户侧边栏菜单
-        $this->app->singleton(SidebarMenuRegistry::class, function () {
-            return new SidebarMenuRegistry;
-        });
+        $this->app->singleton(SidebarMenuRegistry::class);
+
+        // Per-site auth config registry. Written at boot through the facade: bound by class so that the
+        // facade's instance and app(UserConfig::class) are one and the same.
+        $this->app->singleton(UserConfig::class);
     }
 
     public function packageBooted(): void
