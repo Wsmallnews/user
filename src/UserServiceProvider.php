@@ -15,6 +15,7 @@ use Livewire\Livewire;
 use PragmaRX\Google2FA\Google2FA;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
+use Wsmallnews\Support\Concerns\RegistersSnConfig;
 use Wsmallnews\Support\Features\Modules\Module;
 use Wsmallnews\Support\Features\Modules\ModuleRegistry;
 use Wsmallnews\Support\Features\Site\Site;
@@ -25,6 +26,8 @@ use Wsmallnews\User\Http\Middleware\EnsureUserIsActive;
 
 class UserServiceProvider extends PackageServiceProvider
 {
+    use RegistersSnConfig;
+
     public static string $name = 'sn-user';
 
     public static string $viewNamespace = 'sn-user';
@@ -33,7 +36,6 @@ class UserServiceProvider extends PackageServiceProvider
     {
         $package->name(static::$name)
             ->hasCommands($this->getCommands())
-            ->hasConfigFile()
             ->hasTranslations()
             ->hasViews(static::$viewNamespace);
 
@@ -45,9 +47,10 @@ class UserServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
+        $this->registerSnConfig();
         ModuleRegistry::register(new Module(
             id: static::$name,
-            namespace: 'Wsmallnews\User',
+            namespace: 'Wsmallnews\\User',
             plugin: null,
         ));
 

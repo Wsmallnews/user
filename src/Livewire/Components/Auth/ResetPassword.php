@@ -111,7 +111,7 @@ class ResetPassword extends Base implements HasSchemas
             ->title(__($status))
             ->success()->send();
 
-        $this->redirect(UserConfig::getConfig($this->site(), 'urls.login'), FilamentView::hasSpaMode());
+        $this->redirect(UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.login'), FilamentView::hasSpaMode());
     }
 
     public function content(Schema $schema): Schema

@@ -31,7 +31,7 @@ class AttemptToAuthenticate
     {
         $this->module = $module;
         $this->formData = $formData;
-        $this->guard = UserConfig::getConfig($site, 'guard');
+        $this->guard = UserConfig::getConfig($module, $site, 'guard');
 
         $this->throttleKey = $this->throttleKey($formData);
     }

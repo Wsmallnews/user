@@ -16,16 +16,20 @@ class VerifyEmailController extends Controller
      */
     public function __invoke(EmailVerificationRequest $request): RedirectResponse
     {
-        $site = app(SiteContext::class)->requireSite();
+        $context = app(SiteContext::class);
+        $site = $context->requireSite();
+        $module = $context->preferredFrontend()?->pluginId;
+
+        abort_if($module === null, 404);
 
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(UserConfig::getConfig($site, 'urls.profile') . '?verified=1');
+            return redirect()->intended(UserConfig::getConfig($module, $site, 'urls.profile') . '?verified=1');
         }
 
         if ($request->user()->markEmailAsVerified()) {
             event(new Verified($request->user()));
         }
 
-        return redirect()->intended(UserConfig::getConfig($site, 'urls.profile') . '?verified=1');
+        return redirect()->intended(UserConfig::getConfig($module, $site, 'urls.profile') . '?verified=1');
     }
 }

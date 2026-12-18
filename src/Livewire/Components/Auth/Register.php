@@ -83,7 +83,7 @@ class Register extends Base implements HasSchemas
 
         // 自定义邮箱验证链接
         VerifyEmailNotification::createUrlUsing(function ($notifiable) {
-            return UserConfig::getConfig($this->site(), 'urls.verify-email-verification', fieldParams: [
+            return UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.verify-email-verification', fieldParams: [
                 'id' => $notifiable->getKey(),
                 'hash' => sha1($notifiable->getEmailForVerification()),
             ]);
@@ -95,10 +95,10 @@ class Register extends Base implements HasSchemas
             ->title(__('sn-user::user.auth.register.success'))
             ->success()->send();
 
-        Auth::guard(UserConfig::getConfig($this->site(), 'guard'))->login($user);
+        Auth::guard(UserConfig::getConfig($this->getModuleId(), $this->site(), 'guard'))->login($user);
 
         // 跳转到邮箱验证
-        $this->redirect(UserConfig::getConfig($this->site(), 'urls.verify-email') . '?type=register', FilamentView::hasSpaMode());
+        $this->redirect(UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.verify-email') . '?type=register', FilamentView::hasSpaMode());
     }
 
     public function content(Schema $schema): Schema

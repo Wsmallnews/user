@@ -16,7 +16,7 @@ class Logout
      */
     public function __invoke(string $module, Site $site): void
     {
-        $guard = UserConfig::getConfig($site, 'guard');
+        $guard = UserConfig::getConfig($module, $site, 'guard');
 
         // 退出登录
         Auth::guard($guard)->logout();

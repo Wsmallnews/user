@@ -50,16 +50,16 @@ class TwoFactor extends Base implements HasActions, HasSchemas
      */
     public function mount(DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void
     {
-        abort_unless(UserConfig::getConfig($this->site(), 'two_factor.enabled', true), Response::HTTP_FORBIDDEN);
+        abort_unless(UserConfig::getConfig($this->getModuleId(), $this->site(), 'two_factor.enabled', true), Response::HTTP_FORBIDDEN);
 
-        $this->guard = UserConfig::getConfig($this->site(), 'guard');
-        if (UserConfig::confirmsTwoFactorAuthentication($this->site()) && is_null(Auth::guard($this->guard)->user()->two_factor_confirmed_at)) {
+        $this->guard = UserConfig::getConfig($this->getModuleId(), $this->site(), 'guard');
+        if (UserConfig::confirmsTwoFactorAuthentication($this->getModuleId(), $this->site()) && is_null(Auth::guard($this->guard)->user()->two_factor_confirmed_at)) {
             // 如果用户未确认，双因素启用失败，清空 two_factor_secret， two_factor_recovery_codes 数据
             $disableTwoFactorAuthentication($this->getModuleId(), $this->site(), Auth::guard($this->guard)->user());
         }
 
-        $this->twoFactorEnabled = Auth::guard($this->guard)->user()->hasEnabledTwoFactorAuthentication($this->site());
-        $this->requiresConfirmation = UserConfig::confirmsTwoFactorAuthentication($this->site());
+        $this->twoFactorEnabled = Auth::guard($this->guard)->user()->hasEnabledTwoFactorAuthentication($this->getModuleId(), $this->site());
+        $this->requiresConfirmation = UserConfig::confirmsTwoFactorAuthentication($this->getModuleId(), $this->site());
     }
 
     // 方法名后缀必须与 Action::make 名一致：mountAction 按 "{name}Action" 方法寻址，
@@ -77,7 +77,7 @@ class TwoFactor extends Base implements HasActions, HasSchemas
 
                 if (! $this->requiresConfirmation) {
                     // 如果不需要确认，直接启用双因素
-                    $this->twoFactorEnabled = $user->hasEnabledTwoFactorAuthentication($this->site());
+                    $this->twoFactorEnabled = $user->hasEnabledTwoFactorAuthentication($this->getModuleId(), $this->site());
                 }
 
                 $this->loadSetupData();

@@ -4,6 +4,7 @@ namespace Wsmallnews\User;
 
 use Illuminate\Contracts\Cache\Repository;
 use PragmaRX\Google2FA\Google2FA;
+use Wsmallnews\Support\Features\Site\Site;
 use Wsmallnews\User\Contracts\TwoFactorAuthenticationProvider as TwoFactorAuthenticationProviderContract;
 use Wsmallnews\User\Facades\UserConfig;
 
@@ -61,13 +62,14 @@ class TwoFactorAuthenticationProvider implements TwoFactorAuthenticationProvider
      * Verify the given code.
      *
      * @param  string  $module
+     * @param  Site  $site
      * @param  string  $secret
      * @param  string  $code
      * @return bool
      */
-    public function verify($module, $secret, $code)
+    public function verify($module, $site, $secret, $code)
     {
-        if (is_int($customWindow = UserConfig::getConfig($site, 'two_factor.window'))) {
+        if (is_int($customWindow = UserConfig::getConfig($module, $site, 'two_factor.window'))) {
             $this->engine->setWindow($customWindow);
         }
 

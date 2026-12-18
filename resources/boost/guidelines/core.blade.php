@@ -1,6 +1,6 @@
 ## User 包（wsmallnews/user）
 
-`wsmallnews/user` 是用户管理插件，提供用户认证、注册、个人资料管理、双因素认证。命名空间根为 `Wsmallnews\User`，Blade 视图前缀为 `sn-user`，配置文件为 `config/sn-user.php`。
+`wsmallnews/user` 是用户管理插件，提供用户认证、注册、个人资料管理、双因素认证。命名空间根为 `Wsmallnews\User`，Blade 视图前缀为 `sn-user`，配置文件为 `config/sn/user.php`。
 
 ### 核心架构
 
@@ -140,13 +140,14 @@ $panel->resources([UserResource::class]);
 | `getPanelRegister($type)` | 获取面板注册配置（pages/resources） |
 | `getModel(string $name, bool $shouldException = true)` | 获取配置的模型类名 |
 | `getUserModel()` | `getModel('user')` 快捷方式 |
-| `getFileDirectory(?string $type)` | 获取文件目录（自动追加日期） |
 | `getDefaultDarkMode()` | 获取默认暗黑模式设置 |
 | `hasDarkMode()` | 是否启用暗黑模式 |
 | `hasDarkModeForced()` | 是否强制暗黑主题 |
 | `getLayout()` | 获取当前布局视图 |
 | `getPageContainer()` | 获取页面容器视图 |
 | `route($name, $params, $absolute)` | 用户内部路由（自动添加路由前缀 + 租户参数） |
+
+上传目录统一调用 `Wsmallnews\Support\Support\Utils::getFileDirectory('user/avatars')`，路径为 `sn/{site}/user/avatars/{Ymd}`。
 
 ### 正确命名空间速查
 

@@ -17,7 +17,7 @@ class Profile extends Base
         // 退出登录
         $logout($this->getModuleId(), $this->site());
 
-        $this->redirect(UserConfig::getConfig($this->site(), 'urls.index'), FilamentView::hasSpaMode());
+        $this->redirect(UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.index'), FilamentView::hasSpaMode());
     }
 
     public function render()

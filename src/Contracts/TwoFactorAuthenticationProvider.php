@@ -2,6 +2,8 @@
 
 namespace Wsmallnews\User\Contracts;
 
+use Wsmallnews\Support\Features\Site\Site;
+
 interface TwoFactorAuthenticationProvider
 {
     /**
@@ -25,9 +27,10 @@ interface TwoFactorAuthenticationProvider
      * Verify the given token.
      *
      * @param  string  $module
+     * @param  Site  $site
      * @param  string  $secret
      * @param  string  $code
      * @return bool
      */
-    public function verify($module, $secret, $code);
+    public function verify($module, $site, $secret, $code);
 }

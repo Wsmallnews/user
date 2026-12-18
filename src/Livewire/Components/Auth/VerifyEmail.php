@@ -50,16 +50,16 @@ class VerifyEmail extends Base implements HasSchemas
 
     public function sendVerification(): void
     {
-        $guard = UserConfig::getConfig($this->site(), 'guard');
+        $guard = UserConfig::getConfig($this->getModuleId(), $this->site(), 'guard');
         if (Auth::guard($guard)->user()->hasVerifiedEmail()) {
-            $this->redirectIntended(UserConfig::getConfig($this->site(), 'urls.profile'), FilamentView::hasSpaMode());
+            $this->redirectIntended(UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.profile'), FilamentView::hasSpaMode());
 
             return;
         }
 
         // 自定义邮箱验证链接
         VerifyEmailNotification::createUrlUsing(function ($notifiable) {
-            return UserConfig::getConfig($this->site(), 'urls.verify-email-verification', fieldParams: [
+            return UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.verify-email-verification', fieldParams: [
                 'id' => $notifiable->getKey(),
                 'hash' => sha1($notifiable->getEmailForVerification()),
             ]);
@@ -83,7 +83,7 @@ class VerifyEmail extends Base implements HasSchemas
             ->title(__('sn-user::user.auth.verify_email.logged_out'))
             ->success()->send();
 
-        $this->redirect(UserConfig::getConfig($this->site(), 'urls.index'), FilamentView::hasSpaMode());
+        $this->redirect(UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.index'), FilamentView::hasSpaMode());
     }
 
     public function content(Schema $schema): Schema

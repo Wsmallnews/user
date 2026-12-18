@@ -54,7 +54,7 @@ class ConfirmPassword extends Base implements HasSchemas
         $formData = $this->form->getState();
 
         // 当前 guard
-        $guard = UserConfig::getConfig($this->site(), 'guard');
+        $guard = UserConfig::getConfig($this->getModuleId(), $this->site(), 'guard');
 
         if (! Auth::guard($guard)->validate([
             'email' => Auth::guard($guard)->user()->email,
@@ -67,7 +67,7 @@ class ConfirmPassword extends Base implements HasSchemas
 
         session(['auth.password_confirmed_at' => time()]);
 
-        $this->redirectIntended(default: UserConfig::getConfig($this->site(), 'urls.index'), navigate: FilamentView::hasSpaMode());
+        $this->redirectIntended(default: UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.index'), navigate: FilamentView::hasSpaMode());
     }
 
     public function content(Schema $schema): Schema

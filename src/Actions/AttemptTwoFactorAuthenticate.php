@@ -47,6 +47,7 @@ class AttemptTwoFactorAuthenticate
         } else {
             return $code && app(TwoFactorAuthenticationProvider::class)->verify(
                 $this->module,
+                $this->site,
                 UserConfig::currentEncrypter()->decrypt($user->two_factor_secret),
                 $code
             );

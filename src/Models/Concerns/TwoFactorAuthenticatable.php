@@ -19,9 +19,9 @@ trait TwoFactorAuthenticatable
     /**
      * Determine if two-factor authentication has been enabled.
      */
-    public function hasEnabledTwoFactorAuthentication(Site $site)
+    public function hasEnabledTwoFactorAuthentication(string $module, Site $site)
     {
-        if (UserConfig::confirmsTwoFactorAuthentication($site)) {
+        if (UserConfig::confirmsTwoFactorAuthentication($module, $site)) {
             return ! is_null($this->two_factor_secret) &&
                    ! is_null($this->two_factor_confirmed_at);
         }

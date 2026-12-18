@@ -52,7 +52,7 @@ class ForgotPassword extends Base implements HasSchemas
 
         // 自定义密码重置链接
         ResetPassword::createUrlUsing(function ($notifiable, string $token) {
-            return UserConfig::getConfig($this->site(), 'urls.reset-password', fieldParams: [
+            return UserConfig::getConfig($this->getModuleId(), $this->site(), 'urls.reset-password', fieldParams: [
                 'token' => $token,
                 'email' => $notifiable->getEmailForPasswordReset(),
             ]);

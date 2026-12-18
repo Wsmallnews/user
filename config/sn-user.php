@@ -12,11 +12,6 @@ return [
     ],
 
     /**
-     * 本包组件不消费 scope：引入无需声明 scopeable。
-     *
-     * 资源清单（默认解开即注册；内存注入 resources([...]) 对同类覆盖）。
-     */
-    /**
      * 2FA 配置（站点 / 使用方模块未声明时的兜底）
      */
     'two_factor' => [
@@ -36,6 +31,4 @@ return [
          */
         'window' => 1,
     ],
-
-    'file_directory' => 'sn/user/',
 ];
