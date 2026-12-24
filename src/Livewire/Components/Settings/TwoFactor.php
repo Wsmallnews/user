@@ -156,7 +156,8 @@ class TwoFactor extends Base implements HasActions, HasSchemas
             ->closeModalByClickingAway(false)
             ->rateLimit(5)
             ->modalSubmitAction(false)
-            ->modalCancelAction(false);
+            ->modalCancelAction(false)
+            ->databaseTransaction();
     }
 
     public function disableAction(): Action
@@ -174,7 +175,8 @@ class TwoFactor extends Base implements HasActions, HasSchemas
                 $disableTwoFactorAuthentication($this->getModuleId(), $this->site(), $user);
 
                 $this->twoFactorEnabled = false;
-            });
+            })
+            ->databaseTransaction();
     }
 
     /**

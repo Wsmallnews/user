@@ -15,6 +15,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Facades\FilamentView;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -86,7 +87,7 @@ class ResetPassword extends Base implements HasSchemas
         // will update the password on an actual user model and persist it to the
         // database. Otherwise we will parse the error and return the response.
         // Password::reset() is Illuminate\Auth\Passwords\PasswordBroker::reset()
-        $status = Password::reset(
+        $status = DB::transaction(fn (): string => Password::reset(
             Arr::only($formData, ['email', 'password', 'token']),
             function ($user, $password) {
                 $user->forceFill([
@@ -96,7 +97,7 @@ class ResetPassword extends Base implements HasSchemas
 
                 event(new PasswordReset($user));
             }
-        );
+        ));
 
         // If the password was successfully reset, we will redirect the user back to
         // the application's home authenticated view. If there is an error we can

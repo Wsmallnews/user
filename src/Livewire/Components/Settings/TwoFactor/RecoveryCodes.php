@@ -54,7 +54,8 @@ class RecoveryCodes extends Base implements HasActions, HasSchemas
                 $generateNewRecoveryCodes($this->getModuleId(), $user);
 
                 $this->loadRecoveryCodes();
-            });
+            })
+            ->databaseTransaction();
     }
 
     /**

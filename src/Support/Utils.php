@@ -39,5 +39,4 @@ class Utils
     {
         return self::getModel('user');
     }
-
 }
