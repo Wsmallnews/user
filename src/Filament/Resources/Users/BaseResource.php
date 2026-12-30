@@ -8,6 +8,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
+use Wsmallnews\Support\Filament\Concerns\HasPartition;
 use Wsmallnews\Support\Filament\Concerns\RequiresConfiguration;
 use Wsmallnews\Support\Filament\Resources\ResourceConfiguration;
 use Wsmallnews\User\Filament\Resources\Users\Schemas\UserForm;
@@ -16,6 +17,7 @@ use Wsmallnews\User\Support\Utils;
 
 abstract class BaseResource extends Resource
 {
+    use HasPartition;
     use RequiresConfiguration;
 
     protected static bool $isScopedToTenant = false;

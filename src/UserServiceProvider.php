@@ -18,6 +18,8 @@ use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Wsmallnews\Support\Concerns\RegistersSnConfig;
 use Wsmallnews\Support\Features\Modules\Module;
 use Wsmallnews\Support\Features\Modules\ModuleRegistry;
+use Wsmallnews\Support\Features\Permission\PermissionGroup;
+use Wsmallnews\Support\Features\Permission\PermissionRegistry;
 use Wsmallnews\Support\Features\Site\Site;
 use Wsmallnews\Support\Features\Site\SiteContext;
 use Wsmallnews\User\Commands\UserInstallCommand;
@@ -71,6 +73,15 @@ class UserServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        $registry = $this->app->make(PermissionRegistry::class);
+
+        $registry->register(PermissionGroup::crud(
+            module: static::$name,
+            key: 'user',
+            label: fn (): string => __('sn-user::user.user_resource.plural_model_label'),
+            abilities: ['viewAny', 'view', 'update'],
+        ));
+
         // Site auth.user_type = user: the guard user is the site identity as-is
         SiteContext::registerAuthUser('user', fn (Site $site, string $guard) => Auth::guard($guard)->user());
 

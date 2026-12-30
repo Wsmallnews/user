@@ -136,7 +136,8 @@ class UserTable
 
     protected static function toggleStatusAction(): Action
     {
-        return ActionComponents::toggleAction(Status::class, 'status');
+        return ActionComponents::toggleAction(Status::class, 'status')
+            ->authorize('update');
     }
 
     // ========================= Bulk Actions =========================
@@ -159,7 +160,8 @@ class UserTable
             ->icon(Status::Normal->getIcon())
             ->color(Status::Normal->getColor())
             ->modalHeading(__('sn-user::user.user_resource.action.bulk_enable'))
-            ->modalDescription(__('sn-user::user.user_resource.action.bulk_enable_description'));
+            ->modalDescription(__('sn-user::user.user_resource.action.bulk_enable_description'))
+            ->authorize('update');
     }
 
     protected static function bulkDisableAction(): BulkAction
@@ -180,6 +182,7 @@ class UserTable
             ->icon(Status::Disabled->getIcon())
             ->color(Status::Disabled->getColor())
             ->modalHeading(__('sn-user::user.user_resource.action.bulk_disable'))
-            ->modalDescription(__('sn-user::user.user_resource.action.bulk_disable_description'));
+            ->modalDescription(__('sn-user::user.user_resource.action.bulk_disable_description'))
+            ->authorize('update');
     }
 }
