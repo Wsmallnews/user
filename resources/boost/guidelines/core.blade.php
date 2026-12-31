@@ -17,7 +17,7 @@ use Wsmallnews\User\Filament\Resources\Users\BaseResource;
 
 // BaseResource 已提供：
 // - getModel() → Utils::getUserModel()
-// - form() → UserForm（含 FormComponents::plainImageUpload）
+// - form() → UserForm（头像使用 FilePicker storageOnly + storePath，读取统一 media_url()）
 // - table() → UserTable（含 ActionComponents、FilterComponents、CauserTimelineAction）
 // - 图标、slug、导航排序、翻译标签
 ```

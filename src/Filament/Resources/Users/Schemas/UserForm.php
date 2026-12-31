@@ -5,7 +5,9 @@ namespace Wsmallnews\User\Filament\Resources\Users\Schemas;
 use Filament\Forms;
 use Filament\Schemas;
 use Filament\Schemas\Schema;
+use Wsmallnews\Media\Filament\Forms\FilePicker;
 use Wsmallnews\Support\Filament\Forms\FormComponents;
+use Wsmallnews\Support\Support\Utils as SupportUtils;
 use Wsmallnews\User\Enums\Gender;
 use Wsmallnews\User\Enums\Status;
 
@@ -23,9 +25,13 @@ class UserForm
     {
         return [
             Schemas\Components\Section::make(__('sn-user::user.user_resource.table.user_info'))->schema([
-                FormComponents::plainImageUpload('avatar_url')
+                FilePicker::make('avatar_url')
                     ->label(__('sn-user::user.settings.profile.avatar'))
-                    ->avatar()
+                    ->directory(SupportUtils::getFileDirectory('user/avatars'))
+                    ->storageOnly()
+                    ->acceptImages()
+                    ->ratio(1)
+                    ->storePath()
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('username')
                     ->label(__('sn-user::user.user_resource.table.username'))

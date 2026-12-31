@@ -10,7 +10,7 @@
     <div class="w-full flex sn-gap">
         <div class="w-32 h-32 rounded-full shrink-0 overflow-hidden bg-gray-100 dark:bg-gray-800">
             @if($user->getSnAvatarUrl())
-                <img class="w-full h-full object-cover" src="{{ files_url($user->getSnAvatarUrl()) }}" alt="{{ $user->getSnName() }}" />
+                <img class="w-full h-full object-cover" src="{{ media_url($user->getSnAvatarUrl()) }}" alt="{{ $user->getSnName() }}" />
             @else
                 <div class="sn-image-placeholder">
                     <x-filament::icon :icon="Heroicon::User" class="w-full h-full" aria-hidden="true" />

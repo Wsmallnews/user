@@ -16,7 +16,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Facades\FilamentView;
 use Illuminate\Auth\Notifications\VerifyEmail as VerifyEmailNotification;
 use Illuminate\Support\Facades\Auth;
-use Wsmallnews\Support\Filament\Forms\FormComponents;
+use Wsmallnews\Media\Filament\Forms\FilePicker;
 use Wsmallnews\Support\Support\Utils as SupportUtils;
 use Wsmallnews\User\Actions\UpdateUserProfileInformation;
 use Wsmallnews\User\Enums\Gender;
@@ -40,11 +40,13 @@ class Profile extends Base implements HasSchemas
         return $schema
             ->components([
                 Text::make(__('sn-user::user.settings.profile.title')),
-                FormComponents::plainImageUpload('avatar_url')
+                FilePicker::make('avatar_url')
                     ->label(__('sn-user::user.settings.profile.avatar'))
-                    ->avatar()
                     ->directory(SupportUtils::getFileDirectory('user/avatars'))
-                    ->uploadingMessage(__('sn-user::user.settings.profile.avatar_uploading')),
+                    ->storageOnly()
+                    ->acceptImages()
+                    ->ratio(1)
+                    ->storePath(),
                 Components\TextInput::make('name')
                     ->label(__('sn-user::user.settings.profile.name'))
                     ->placeholder(__('sn-user::user.settings.profile.name_placeholder'))

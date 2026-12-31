@@ -132,7 +132,7 @@ class SidebarMenuRegistry
             } else {
                 $image = $menuInfo['icon_src'] ?? ($menuInfo['active_icon_src'] ?? '');   // 优先取非活动图标
             }
-            $image && $recordLabel .= '<img src="' . files_url($image) . '" class="size-6" />';
+            $image && $recordLabel .= '<img src="' . media_url($image) . '" class="size-6" />';
         }
 
         $recordLabel .= $menuInfo['label'] . '</span>';
